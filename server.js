@@ -64,11 +64,6 @@ server.get("/tasks", (req, res) => {
  *
  * Skriv din kod här nedanför: ** */
 
-// Skapar ett nytt id som en textsträng baserat på hur många tasks som finns i listan
-function nextId() {
-  return String(tasks.length + 1);
-}
-
 // Skapar en POST-endpoint på adressen /tasks för att lägga till en ny uppgift
 server.post("/tasks", (req, res) => {
   // Hämtar title och dueDate som användaren skickade med i anropets body
@@ -102,3 +97,21 @@ server.post("/tasks", (req, res) => {
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
  * Skriv din kod här nedanför: ** */
+
+// Skapar en GET-endpoint som tar emot ett id i URL:en, t.ex. /tasks/1
+server.get("/tasks/:id", (req, res) => {
+  // Hämtar id-värdet från URL-parametern :id
+  const id = req.params.id;
+
+  // Letar upp den task i tasks-arrayen som har samma id
+  const task = tasks.find((item) => String(item.id) === id);
+
+  // Om ingen task hittades: svara med 404 och avsluta
+  if (!task) {
+    res.status(404).send("Task hittades inte");
+    return;
+  }
+
+  // Skickar tillbaka den task som hittades
+  res.status(200).send(task);
+});
