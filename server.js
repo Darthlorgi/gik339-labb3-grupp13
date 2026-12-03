@@ -64,6 +64,38 @@ server.get("/tasks", (req, res) => {
  *
  * Skriv din kod här nedanför: ** */
 
+// Skapar ett nytt id som en textsträng baserat på hur många tasks som finns i listan
+function nextId() {
+  return String(tasks.length + 1);
+}
+
+// Skapar en POST-endpoint på adressen /tasks för att lägga till en ny uppgift
+server.post("/tasks", (req, res) => {
+  // Hämtar title och dueDate som användaren skickade med i anropets body
+  const title = req.body.title;
+  const dueDate = req.body.dueDate;
+
+  // Om title saknas eller är tom: svara med statuskod 422 (felaktig indata) och avbryt
+  if (!title) {
+    res.status(422).send("Title saknas");
+    return;
+  }
+
+  // Bygger ett objekt för den nya uppgiften med alla fält som krävs
+  const newTask = {
+    id: nextId(),
+    title: title,
+    dueDate: dueDate,
+    done: false, // En nyskapad uppgift är inte klar ännu
+  };
+
+  // Lägger till den nya uppgiften sist i tasks-arrayen
+  tasks.push(newTask);
+
+  // Skickar tillbaka den skapade uppgiften med statuskod 201 (Created)
+  res.status(201).send(newTask);
+});
+
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
